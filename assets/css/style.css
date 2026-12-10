@@ -1322,6 +1322,34 @@ nav a.home-link:hover {
   color: var(--pico-muted-color);
 }
 
+/* Project summary on the about me page: tighter than body text */
+.cv .project-desc {
+  display: block;
+  line-height: 1.45;
+}
+
+/* "In progress" label on a project title, flush right like the PDF
+   (about me page and /projects/) */
+.cv h5:has(.in-progress),
+.project-row h3:has(.in-progress) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.cv h5 .in-progress,
+.project-row h3 .in-progress {
+  flex-shrink: 0;
+  font-style: italic;
+  font-weight: normal;
+  color: var(--pico-muted-color);
+}
+
+.project-row h3 .in-progress {
+  font-size: 0.9rem;
+}
+
 /* About me page: a slightly narrower column than the site measure */
 .cv {
   max-width: 46rem;

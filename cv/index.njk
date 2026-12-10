@@ -92,8 +92,9 @@ title: about me
 <hr />
 {% for project in projects | rejectattr("unlisted") | rejectattr("hideOnCv") %}
   <hgroup>
-    <h5><a href="{{ project.url }}">{{ project.name }}</a></h5>
-    <small>{{ project.desc }}</small>
+    <h5>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}
+      {%- if project.inProgress %} <small class="in-progress">In progress</small>{% endif %}</h5>
+    <small class="project-desc">{{ project.desc }}</small>
   </hgroup>
   {#- role and skills come from _data/projects.json and show only here #}
   {% if project.role or project.skills %}

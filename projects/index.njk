@@ -15,10 +15,16 @@ title: Projects
     {% endif %}
 
     <div>
+      {#- in-progress projects have no page yet: title unlinked #}
       <h3>
+        {% if project.url %}
         <a href="{{ project.url }}" class="card-title">
           {{ project.name }}
         </a>
+        {% else %}
+        {{ project.name }}
+        {% endif %}
+        {%- if project.inProgress %} <small class="in-progress">In progress</small>{% endif %}
       </h3>
 
       <p>
