@@ -63,6 +63,23 @@ and views file); moving a viewer means moving its folder and editing that entry.
   Thunderous-Pupil's `web/index.html`). sql.js and Vega come from npm and are served from
   `/assets/vendor/`.
 
+## Reaction-diffusion word art
+
+`lib/reaction-diffusion.js` grows a Gray-Scott pattern inside the letters of some text and
+writes a looping frame sequence (SVG, PNG, a `<symbol>` sprite, `frames.json`, and with
+`--gif` a preview) to `rd/<text>/` (not tracked):
+
+```sh
+node lib/reaction-diffusion.js --text projects
+node lib/reaction-diffusion.js --text blog --font cv/fonts/AtkinsonHyperlegibleNext-Bold.otf \
+  --preset spots --size 200 --grow 4 --gif
+```
+
+`--help` lists the options. Presets: `mitosis` (default), `spots`, `waves` (the most
+movement), `coral`, `maze`, `worms`, `holes`. `--size` sets the pattern scale against the
+letters; `--loop crossfade|pingpong` picks how the end joins the start. The SVGs use plain
+`#000` like the bouffont art, so the `.nav-art` rules recolor them.
+
 ## Deployment
 
 `.github/workflows/deploy.yml` builds on push to `master` and deploys with GitHub Pages
