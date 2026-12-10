@@ -839,8 +839,21 @@ nav a.nav-art[aria-current="page"] {
   pointer-events: none;
 }
 
+/* Hovering crossfades text to animation after --rd-delay; leaving fades
+   straight back over the shorter --rd-fade-out. */
+.rd-link {
+  --rd-delay: 250ms;
+  --rd-fade-in: 500ms;
+  --rd-fade-out: 200ms;
+}
+
+.rd-link .rd-anim,
+.rd-link .rd-text {
+  transition: opacity var(--rd-fade-out) ease-out;
+}
+
 .rd-link .rd-anim {
-  visibility: hidden;
+  opacity: 0;
   mix-blend-mode: multiply;
 }
 
@@ -852,13 +865,18 @@ nav a.nav-art[aria-current="page"] {
 .rd-link:hover .rd-anim,
 .rd-link:focus-visible .rd-anim,
 .rd-always .rd-link .rd-anim {
-  visibility: visible;
+  opacity: 1;
 }
 
 .rd-link:hover .rd-text,
 .rd-link:focus-visible .rd-text,
 .rd-always .rd-link .rd-text {
-  visibility: hidden;
+  opacity: 0;
+}
+
+.rd-link:hover :is(.rd-anim, .rd-text),
+.rd-link:focus-visible :is(.rd-anim, .rd-text) {
+  transition: opacity var(--rd-fade-in) ease-in-out var(--rd-delay);
 }
 
 @media (max-width: 768px) {
@@ -874,7 +892,7 @@ nav a.nav-art[aria-current="page"] {
 
   .rd-link:hover .rd-text,
   .rd-link:focus-visible .rd-text {
-    visibility: visible;
+    opacity: 1;
   }
 }
 
