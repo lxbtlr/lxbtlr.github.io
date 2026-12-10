@@ -14,12 +14,16 @@
       </li>
     </ul>
     <ul>
+      {#- needsPosts links (blog) hide until there is a published post #}
+      {% set hasPosts = (collections.posts | published).length %}
       {% for item in nav %}
+        {% if not item.needsPosts or hasPosts %}
         <li>
           <a href="{{ item.url }}" class="nav-art" aria-label="{{ item.name }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>
             {{ navArt[item.name] | safe }}
           </a>
         </li>
+        {% endif %}
       {% endfor %}
       <li>
         <button type="button" class="theme-toggle" hidden>{{ themeArt | safe }}</button>
