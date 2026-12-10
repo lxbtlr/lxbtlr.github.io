@@ -12,3 +12,5 @@ files/Alex_Butler_CV.pdf
 
 # Reaction-diffusion frames: scratch output of lib/reaction-diffusion.js
 rd/
+# Reaction-diffusion nav previews: made by lib/rd-candidates.js
+assets/rd/

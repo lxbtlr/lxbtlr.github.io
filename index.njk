@@ -2,6 +2,40 @@
 layout: layouts/base.njk
 ---
 
+{#- TEMPORARY: pick which reaction-diffusion candidate the nav plays on hover #}
+{% if rdArt | length %}
+<div class="rd-picker">
+  <label>Nav art
+    <input type="range" id="rd-range" min="0" max="{{ rdCandidates.length - 1 }}" step="1" value="0">
+  </label>
+  <output id="rd-label">{{ rdCandidates[0].label }}</output>
+  <label><input type="checkbox" id="rd-always"> play without hover</label>
+</div>
+<script>
+  (() => {
+    const candidates = {{ rdCandidates | dump | safe }};
+    const range = document.getElementById("rd-range");
+    const label = document.getElementById("rd-label");
+    const always = document.getElementById("rd-always");
+    let pick = null;
+    try { pick = JSON.parse(localStorage.getItem("rd-pick")); } catch {}
+    const at = candidates.findIndex((c) => c.id === pick?.id);
+    if (at >= 0) range.value = at;
+    always.checked = !!pick?.always;
+    const apply = () => {
+      const c = candidates[range.value];
+      label.textContent = c.label;
+      for (const img of document.querySelectorAll(".rd-anim")) img.src = `/assets/rd/${c.id}/${img.dataset.word}.gif`;
+      document.documentElement.classList.toggle("rd-always", always.checked);
+      try { localStorage.setItem("rd-pick", JSON.stringify({ id: c.id, always: always.checked })); } catch {}
+    };
+    range.addEventListener("input", apply);
+    always.addEventListener("change", apply);
+    apply();
+  })();
+</script>
+{% endif %}
+
 <div class="title-row" style="display: flex; align-items: left; gap: 5%;">
   <img src="/assets/images/me.png" alt="Photo of {{ site.name }}" class="home-photo"/>
   <hgroup class="title-card">
