@@ -5,3 +5,4 @@ projects/_template.md
 posts/_template.md
 lib
 data/**/*.md
+.claude
