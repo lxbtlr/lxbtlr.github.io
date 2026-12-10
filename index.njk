@@ -18,21 +18,21 @@ layout: layouts/base.njk
       {{ site.office.street }}<br>
       {{ site.office.city }}
     </h6>
-    <div class="home-links">
-      <a href="https://github.com/{{ site.github }}" target="_blank" aria-label="GitHub" title="GitHub">
-        <svg viewBox="0 0 16 16" width="28" height="28" fill="currentColor" aria-hidden="true">
-          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-        </svg>
-      </a>
-      <a href="{{ site.cvPdf }}" target="_blank" aria-label="C/V" title="C/V">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 2h8l5 5v15H6z"/>
-          <path d="M14 2v5h5"/>
-          <text x="12.5" y="17.5" text-anchor="middle" font-size="6" font-family="var(--font-family-mono-text), monospace" font-weight="700" fill="currentColor" stroke="none">CV</text>
-        </svg>
-      </a>
-    </div>
   </hgroup>
+  <div class="home-links">
+    <a href="https://github.com/{{ site.github }}" target="_blank" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 16 16" width="28" height="28" fill="currentColor" aria-hidden="true">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+      </svg>
+    </a>
+    <a href="{{ site.cvPdf }}" target="_blank" aria-label="C/V" title="C/V">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 2h8l5 5v15H6z"/>
+        <path d="M14 2v5h5"/>
+        <text x="12.5" y="17.5" text-anchor="middle" font-size="6" font-family="var(--font-family-mono-text), monospace" font-weight="700" fill="currentColor" stroke="none">CV</text>
+      </svg>
+    </a>
+  </div>
 </div>
 
 <br>
@@ -41,7 +41,9 @@ layout: layouts/base.njk
   <p>
     I am a computer science PhD candidate at
     Northwestern University
-    in Evanston, Illinois. I currently work in the {{ site.lab }} with Dr. <a href="http://www.pdinda.org/">Peter Dinda</a>.
+    in Evanston, Illinois. I currently work in the {{ site.lab }} with <a href="http://www.pdinda.org/">Dr. Peter Dinda</a>, and collaborate with <a href="https://cs.brown.edu/people/acrotty/">Dr. Andrew Crotty</a>.
+  </p>
+  <p>
     My research interests primarily lie in architecture-aware optimizations for parallel systems,
     with work ranging from synchronization primitives to wimpy-node/efficient computing clusters.
     My recent work focuses on low-level performance engineering for vectorized and compiled
@@ -51,6 +53,7 @@ layout: layouts/base.njk
     {#- TODO: link /projects/databases/ here again once that page is listed. #}
   </p>
   <p>
+    I grew up in Fairbanks, Alaska before heading to the lower-48 for college.
     I earned my bachelor's degree in electrical &amp; computer engineering from
     <a href="https://www.olin.edu" target="_blank">Olin College of Engineering</a>,
     focusing on work in power electronics, software systems, and hardware design (ASICs to PCBs).

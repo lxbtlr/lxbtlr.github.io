@@ -14,7 +14,10 @@
       </li>
     </ul>
     <ul>
+      {#- needsPosts links (blog) hide until there is a published post #}
+      {% set hasPosts = (collections.posts | published).length %}
       {% for item in nav %}
+        {% if not item.needsPosts or hasPosts %}
         {%- set rd = rdArt[item.name] %}
         <li>
           {%- if rd %}
@@ -29,6 +32,7 @@
           </a>
           {%- endif %}
         </li>
+        {% endif %}
       {% endfor %}
       <li>
         <button type="button" class="theme-toggle" hidden>{{ themeArt | safe }}</button>

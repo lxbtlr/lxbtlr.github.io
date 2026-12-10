@@ -13,6 +13,8 @@
       {
         "degree": "M.S.",
         "major": "Computer Science",
+        "advisor": "Peter Dinda",
+        "advisorUrl": "http://www.pdinda.org/",
         "date": "2026"
       }
     ],

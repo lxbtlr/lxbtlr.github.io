@@ -1,11 +1,23 @@
 [
   {
-    "name": "Everything You Always Wanted to Know About Vectorized Query Processing But Were Told Otherwise",
-    "desc": "Compiled vs. vectorized query execution on modern x86 and ARM servers, and an improved vectorized engine that closes the gap.",
-    "url": "/projects/databases/",
-    "unlisted": true,
-    "role": "Lead researcher, with Peter Dinda and Andrew Crotty",
-    "skills": ["C++", "query execution engines", "SIMD (AVX, NEON)", "VTune and perf profiling", "micro-architecture analysis", "SQL"]
+    "name": "No Country for Code Gen",
+    "desc": "Revisits data-centric code generation versus vectorized query processing. Fixing algorithmic bottlenecks in prior vectorized prototypes shows that earlier comparisons described the prototypes, not the execution paradigms.",
+    "inProgress": true
+  },
+  {
+    "name": "One Barrier After Another: Fast Barriers for Deterministic OLTP Databases",
+    "desc": "Architecture-aware barriers that exploit hardware features cut the cost of synchronization by an order of magnitude, changing the calculus for workloads whose throughput was bound by it.",
+    "inProgress": true
+  },
+  {
+    "name": "OLAPIM: In-Memory Analytical Databases on Processing-in-Memory Devices",
+    "desc": "A DuckDB extension that brings vectorized query processing, previously tuned for CPUs and GPUs, to UPMEM processing-in-memory hardware (a host CPU with 2,400 DPUs).",
+    "inProgress": true
+  },
+  {
+    "name": "OLAP on Wimpy Nodes",
+    "desc": "Identifies the bottlenecks of prior research prototypes running OLAP queries on wimpy nodes such as the Raspberry Pi 5, and optimizes the engines to remove them.",
+    "inProgress": true
   },
   {
     "name": "Wimpy Nodes",
@@ -13,7 +25,13 @@
     "url": "/projects/wimpynodes/",
     "img": "/assets/images/wimpynodes_header.jpg",
     "role": "Researcher",
-    "skills": ["cluster computing", "single-board computers", "distributed query processing", "performance and TCO analysis"]
+    "skills": [
+      "cluster computing",
+      "single-board computers",
+      "distributed query processing",
+      "performance and TCO analysis"
+    ],
+    "hideOnCv": true
   },
   {
     "name": "Diskos",
@@ -21,7 +39,12 @@
     "url": "/projects/diskos/",
     "img": "/assets/images/diskos_header.jpg",
     "role": "Inverter co-designer, PM for P.I.E.",
-    "skills": ["power electronics", "400 W 60 V BLDC inverter design", "motor control", "electromechanical integration"]
+    "skills": [
+      "power electronics",
+      "400 W 60 V BLDC inverter design",
+      "motor control",
+      "electromechanical integration"
+    ]
   },
   {
     "name": "Formica",
@@ -30,7 +53,11 @@
     "img": "/assets/images/formica_header.jpg",
     "hideOnCv": true,
     "role": "Sole author, Scientific Computing course",
-    "skills": ["agent-based modeling", "simulation", "replicating published results"]
+    "skills": [
+      "agent-based modeling",
+      "simulation",
+      "replicating published results"
+    ]
   },
   {
     "name": "Spectrum Coexistence",
@@ -38,6 +65,14 @@
     "url": "/projects/spectrum/",
     "img": "/assets/images/spectrumx.jpg",
     "role": "Team member, SpectrumX (NSF) coexistence course",
-    "skills": ["RF interference geometry", "spectrum regulation (FCC)", "expert interviews", { "text": "technical presentation", "url": "https://www.youtube.com/watch?v=m-ummHur7ik" }]
+    "skills": [
+      "RF interference geometry",
+      "spectrum regulation (FCC)",
+      "expert interviews",
+      {
+        "text": "technical presentation",
+        "url": "https://www.youtube.com/watch?v=m-ummHur7ik"
+      }
+    ]
   }
 ]

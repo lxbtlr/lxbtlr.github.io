@@ -2,6 +2,8 @@
 // Build: make cv  (typst compile --root . cv/cv.typ files/Alex_Butler_CV.pdf)
 // Fields used only here: site.researchInterests, experience[].location and
 // experience[].bullets, education[].date.
+// A project with no "url" is left unlinked; "inProgress": true labels it
+// "In progress" on the right.
 
 #let site = json("/_data/site.json")
 #let education = json("/_data/education.json")
@@ -111,12 +113,16 @@
 #section("Projects")
 #for p in projects.filter(shown) {
   let skills = p.at("skills", default: ())
-  block(below: 0.8em)[
-    #link(site.website + p.url, strong(p.name)) \
-    #if "role" in p [#emph(p.role)#if not p.role.ends-with(".") [.] ]#p.desc \
-    #text(9.5pt, fill: muted, skills.map(s =>
+  block(below: 0.8em, breakable: false)[
+    #row(
+      if "url" in p { link(site.website + p.url, strong(p.name)) } else { strong(p.name) },
+      if p.at("inProgress", default: false) { emph[In progress] },
+    )
+    #v(-0.35em)
+    #if "role" in p [#emph(p.role)#if not p.role.ends-with(".") [.] ]#p.desc
+    #if skills.len() > 0 [ \ #text(9.5pt, fill: muted, skills.map(s =>
       if type(s) == dictionary { link(s.url, s.text) } else { s }
-    ).join(" · "))
+    ).join(" · "))]
   ]
 }
 
