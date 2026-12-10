@@ -89,7 +89,8 @@
 .home-photo {
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  width: 25%;
+  width: 20.625%;
+  align-self: center;
   margin-right: 0%;
   margin-left: 5%;
   border-radius: var(--pico-border-radius);
@@ -117,28 +118,15 @@ main {
   overflow: visible;
 }
 
-/* Sticky header: pinned full-width so its fade can reach the
-   viewport edges, with the nav inside it keeping the usual centered
-   measure. The gradient fades from the page background color down to
-   transparent, so content scrolling underneath gradually dissolves
-   into the header rather than getting a hard clipped edge. */
+/* Header: full-width and scrolls away with the page, with the nav
+   inside it keeping the usual centered measure. */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
   width: 100%;
   padding: 1rem 0 1rem;
-  background: linear-gradient(to bottom, var(--pico-background-color) 60%, transparent);
 }
 
 .site-header nav {
   margin-inline: auto;
-}
-
-/* In-page links (#id) stop below the sticky header (about 6.2rem tall)
-   instead of under it */
-html {
-  scroll-padding-top: 7rem;
 }
 
 /* Keep a 2rem margin on each side when the window is narrower than the
@@ -217,11 +205,13 @@ h1 {
   font-size: 1rem;
 }
 
-/* GitHub and C/V icon links under the contact lines */
+/* GitHub and C/V icon links side by side right of the name block,
+   level with the name */
 .home-links {
   display: flex;
+  align-self: flex-start;
+  margin-top: 3rem;
   gap: 1rem;
-  margin-top: 0.75rem;
 }
 
 .home-links a {
