@@ -787,7 +787,7 @@ pre[class*="language-"] > code {
   overflow: visible;
 }
 
-.nav-art [fill="#000"], .theme-toggle [fill="#000"] { fill: currentColor; }
+.nav-art [fill="#000"], .rd-link [fill="#000"], .theme-toggle [fill="#000"] { fill: currentColor; }
 .nav-art [stroke="#000"], .theme-toggle [stroke="#000"] { stroke: currentColor; }
 .nav-art [fill="#fff"], .theme-toggle [fill="#fff"] { fill: var(--paper); }
 .nav-art [stroke="#fff"], .theme-toggle [stroke="#fff"] { stroke: var(--paper); }
@@ -816,6 +816,12 @@ nav a.nav-art[aria-current="page"] {
   width: var(--w);
   height: var(--h);
   margin-inline: calc(var(--pad) + 0.1em);
+}
+
+/* The site name: bold, at about the size of the old text, flush left */
+.home-link.rd-link {
+  font-size: 1.15rem;
+  margin-inline-start: 0;
 }
 
 .rd-link .rd-text svg,

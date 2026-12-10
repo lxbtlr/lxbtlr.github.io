@@ -2,6 +2,13 @@
   <nav>
     <ul>
       <li>
+        {%- set rd = rdArt[site.name] %}
+        {%- if rd %}
+        <a href="/" class="home-link rd-link" aria-label="{{ site.name }}, home" style="--w: {{ rd.w }}em; --h: {{ rd.h }}em; --pad: {{ rd.pad }}em">
+          <span class="rd-text">{{ rd.svg | safe }}</span>
+          <img class="rd-anim" src="/assets/rd/{{ rd.slug }}.gif" alt="">
+        </a>
+        {%- else %}
         <a href="/" class="home-link" aria-label="{{ site.name }}, home">
           <strong class="home-text">{{ site.name }}</strong>
           <span class="home-frames" aria-hidden="true" style="--n: {{ homeArt.length }}">
@@ -11,6 +18,7 @@
           </span>
         </a>
         <style>@keyframes home-cycle { 0% { visibility: visible; } {{ 100 / homeArt.length }}%, 100% { visibility: hidden; } }</style>
+        {%- endif %}
       </li>
     </ul>
     <ul>
@@ -39,4 +47,20 @@
       </li>
     </ul>
   </nav>
+  {#- A GIF keeps playing while hidden, so restart it on hover (and every
+      one from the theme toggle) to show the change from text to pattern. #}
+  <script>
+    (() => {
+      const restart = (img) => { const src = img.src; img.src = ""; img.src = src; };
+      for (const link of document.querySelectorAll(".rd-link")) {
+        const img = link.querySelector(".rd-anim");
+        link.addEventListener("pointerenter", () => restart(img));
+        link.addEventListener("focus", () => restart(img));
+      }
+      const toggle = document.querySelector(".theme-toggle");
+      const all = () => document.querySelectorAll(".rd-anim").forEach(restart);
+      toggle?.addEventListener("pointerenter", all);
+      toggle?.addEventListener("focus", all);
+    })();
+  </script>
 </header>

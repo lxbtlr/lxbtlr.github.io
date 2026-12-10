@@ -1,5 +1,6 @@
 {
   "look": "halo",
   "size": 90,
-  "args": "--f 0.06 --k 0.063 --wobble 0.01 --steps-per-frame 80 --hold 0.006"
+  "args": "--f 0.06 --k 0.063 --wobble 0.01 --steps-per-frame 160 --hold 0.006 --loop seed --rest 9",
+  "nameFont": "node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff"
 }
