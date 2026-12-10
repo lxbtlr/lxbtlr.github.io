@@ -1,0 +1,5 @@
+{
+  "look": "halo",
+  "size": 90,
+  "args": "--f 0.06 --k 0.063 --wobble 0.01 --steps-per-frame 80 --hold 0.006"
+}

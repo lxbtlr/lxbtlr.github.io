@@ -78,7 +78,11 @@ cv: files/Alex_Butler_CV.pdf
 files/Alex_Butler_CV.pdf: cv/cv.typ $(wildcard cv/fonts/*) $(wildcard _data/*.json)
 	typst compile --root . --font-path cv/fonts cv/cv.typ $@
 
+# Reaction-diffusion nav art (assets/rd/) from _data/rdNav.json; tracked.
+nav-art:
+	node lib/rd-nav.js
+
 clean:
 	rm -rf _site
 
-.PHONY: all deps build serve cv sync-tpch fetch-tpch subset-tpch corpus-tpch extra-tpch clean
+.PHONY: all deps build serve cv nav-art sync-tpch fetch-tpch subset-tpch corpus-tpch extra-tpch clean

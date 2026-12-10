@@ -1,6 +1,0 @@
-[
-  { "id": "A-halo", "label": "A: halo", "args": "--f 0.06 --k 0.063 --wobble 0.01 --steps-per-frame 80 --hold 0.006" },
-  { "id": "B-coral", "label": "B: coral", "args": "--preset coral --hold 0.01 --wobble 0.015 --steps-per-frame 80" },
-  { "id": "C-waves", "label": "C: waves", "args": "--preset waves --hold 0.01" },
-  { "id": "D-spots", "label": "D: spots", "args": "--preset spots --hold 0.015 --wobble 0.005 --steps-per-frame 80" }
-]

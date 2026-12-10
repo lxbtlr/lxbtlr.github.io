@@ -84,6 +84,12 @@ the pattern scale against the letters, and `--loop crossfade|pingpong` picks how
 joins the start. Each run prints how much of the ink changes per frame. The SVGs use plain
 `#000` like the bouffont art, so the `.nav-art` rules recolor them.
 
+The nav links use it: plain text that fades into the animation on hover, and hovering the
+theme toggle plays every nav effect at once. `make nav-art` re-renders them into
+`assets/rd/` (tracked) with the settings in `_data/rdNav.json` (currently the "halo" look);
+run it after changing those settings or the nav words. Words without files there fall back
+to the bouffont art.
+
 ## Deployment
 
 `.github/workflows/deploy.yml` builds on push to `master` and deploys with GitHub Pages

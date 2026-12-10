@@ -1,4 +1,4 @@
-// Reaction-diffusion nav art (made by lib/rd-candidates.js). For each nav
+// Reaction-diffusion nav art (made by lib/rd-nav.js). For each nav
 // word with files in assets/rd/, returns the plain-text SVG plus the box
 // sizes the header needs, all in em of the link's font size:
 //   w, h  the letters' box (what the link takes up in the layout)

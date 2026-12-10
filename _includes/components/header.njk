@@ -21,7 +21,7 @@
           {#- Plain text; on hover, the reaction-diffusion loop in the same box #}
           <a href="{{ item.url }}" class="nav-art rd-link" aria-label="{{ item.name }}" style="--w: {{ rd.w }}em; --h: {{ rd.h }}em; --pad: {{ rd.pad }}em"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>
             <span class="rd-text">{{ rd.svg | safe }}</span>
-            <img class="rd-anim" src="/assets/rd/{{ rdCandidates[0].id }}/{{ rd.slug }}.gif" data-word="{{ rd.slug }}" alt="">
+            <img class="rd-anim" src="/assets/rd/{{ rd.slug }}.gif" alt="">
           </a>
           {%- else %}
           <a href="{{ item.url }}" class="nav-art" aria-label="{{ item.name }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>
@@ -35,14 +35,4 @@
       </li>
     </ul>
   </nav>
-  {#- TEMPORARY: the reaction-diffusion candidate picked on the home page #}
-  <script>
-    (() => {
-      let pick = null;
-      try { pick = JSON.parse(localStorage.getItem("rd-pick")); } catch {}
-      if (!pick) return;
-      for (const img of document.querySelectorAll(".rd-anim")) img.src = `/assets/rd/${pick.id}/${img.dataset.word}.gif`;
-      document.documentElement.classList.toggle("rd-always", !!pick.always);
-    })();
-  </script>
 </header>
