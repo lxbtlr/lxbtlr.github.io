@@ -65,19 +65,23 @@ and views file); moving a viewer means moving its folder and editing that entry.
 
 ## Reaction-diffusion word art
 
-`lib/reaction-diffusion.js` grows a Gray-Scott pattern inside the letters of some text and
-writes a looping frame sequence (SVG, PNG, a `<symbol>` sprite, `frames.json`, and with
-`--gif` a preview) to `rd/<text>/` (not tracked):
+`lib/reaction-diffusion.js` seeds a Gray-Scott simulation with the letters of some text, lets
+the pattern spread a set distance past them, and writes a looping frame sequence (SVG, PNG,
+a `<symbol>` sprite, `frames.json`, and with `--gif` a preview) to `rd/<text>/` (not tracked):
 
 ```sh
-node lib/reaction-diffusion.js --text projects
+node lib/reaction-diffusion.js --text projects --gif
 node lib/reaction-diffusion.js --text blog --font cv/fonts/AtkinsonHyperlegibleNext-Bold.otf \
-  --preset spots --size 200 --grow 4 --gif
+  --preset coral --hold 0.01 --wobble 0.015 --steps-per-frame 80 --gif
 ```
 
-`--help` lists the options. Presets: `mitosis` (default), `spots`, `waves` (the most
-movement), `coral`, `maze`, `worms`, `holes`. `--size` sets the pattern scale against the
-letters; `--loop crossfade|pingpong` picks how the end joins the start. The SVGs use plain
+`--help` lists the options. Presets: `waves` (default, the most movement), `mitosis`,
+`spots`, `coral`, `maze`, `worms`, `holes`; `--f`/`--k` set the rates directly. `--spread`
+is how far past the letters the pattern may grow; `--hold` is how hard the letters pull
+back toward the seed (too low and the word dissolves, too high and nothing moves; the right
+value depends on the preset). `--wobble` swings the feed rate once per loop, `--size` sets
+the pattern scale against the letters, and `--loop crossfade|pingpong` picks how the end
+joins the start. Each run prints how much of the ink changes per frame. The SVGs use plain
 `#000` like the bouffont art, so the `.nav-art` rules recolor them.
 
 ## Deployment
