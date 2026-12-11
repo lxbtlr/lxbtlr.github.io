@@ -1,0 +1,14 @@
+[
+  {
+    "category": "OS & Tools",
+    "items": ["Linux", "Nix", "perf/perftools", "VTune", "Ansible"]
+  },
+  {
+    "category": "Hardware Design & Simulation",
+    "items": ["Sniper", "PLECS", "KiCad", "Magic VLSI"]
+  },
+  {
+    "category": "Languages",
+    "items": ["C/C++", "LaTeX", "Python", "SQL", "Git"]
+  }
+]

@@ -113,6 +113,17 @@ title: about me
 </article>
 
 <article>
+<h2>Skills</h2>
+<hr />
+{#- Entries come from _data/skills.json: { "category", "items" } #}
+<p>
+{% for s in skills %}
+  <b>{{ s.category }}:</b> {{ s.items | join(", ") }}{% if not loop.last %}<br>{% endif %}
+{% endfor %}
+</p>
+</article>
+
+<article>
 <h2>Service</h2>
 <hr />
 {#- Entries come from _data/service.json: { "role", "org", "date" } #}

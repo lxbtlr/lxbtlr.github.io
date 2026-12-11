@@ -12,6 +12,7 @@
 #let awards = json("/_data/awards.json")
 #let projects = json("/_data/projects.json")
 #let service = json("/_data/service.json")
+#let skills = json("/_data/skills.json")
 
 #let accent = rgb("#34855B")
 #let muted = luma(90)
@@ -125,6 +126,9 @@
     ).join(" · "))]
   ]
 }
+
+#section("Skills")
+#skills.map(s => [*#s.category:* #s.items.join(", ")]).join(linebreak())
 
 #section("Service")
 #for s in service {
