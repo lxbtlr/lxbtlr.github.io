@@ -2,6 +2,13 @@
   <nav>
     <ul>
       <li>
+        {%- set rd = rdArt[site.name] %}
+        {%- if rd %}
+        <a href="/" class="home-link rd-link" aria-label="{{ site.name }}, home" style="--w: {{ rd.w }}em; --h: {{ rd.h }}em; --pad: {{ rd.pad }}em">
+          <span class="rd-text">{{ rd.svg | safe }}</span>
+          <img class="rd-anim" src="/assets/rd/{{ rd.slug }}.gif" alt="">
+        </a>
+        {%- else %}
         <a href="/" class="home-link" aria-label="{{ site.name }}, home">
           <strong class="home-text">{{ site.name }}</strong>
           <span class="home-frames" aria-hidden="true" style="--n: {{ homeArt.length }}">
@@ -11,6 +18,7 @@
           </span>
         </a>
         <style>@keyframes home-cycle { 0% { visibility: visible; } {{ 100 / homeArt.length }}%, 100% { visibility: hidden; } }</style>
+        {%- endif %}
       </li>
     </ul>
     <ul>
@@ -18,10 +26,19 @@
       {% set hasPosts = (collections.posts | published).length %}
       {% for item in nav %}
         {% if not item.needsPosts or hasPosts %}
+        {%- set rd = rdArt[item.name] %}
         <li>
+          {%- if rd %}
+          {#- Plain text; on hover, the reaction-diffusion loop in the same box #}
+          <a href="{{ item.url }}" class="nav-art rd-link" aria-label="{{ item.name }}" style="--w: {{ rd.w }}em; --h: {{ rd.h }}em; --pad: {{ rd.pad }}em"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>
+            <span class="rd-text">{{ rd.svg | safe }}</span>
+            <img class="rd-anim" src="/assets/rd/{{ rd.slug }}.gif" alt="">
+          </a>
+          {%- else %}
           <a href="{{ item.url }}" class="nav-art" aria-label="{{ item.name }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>
             {{ navArt[item.name] | safe }}
           </a>
+          {%- endif %}
         </li>
         {% endif %}
       {% endfor %}
@@ -30,4 +47,20 @@
       </li>
     </ul>
   </nav>
+  {#- A GIF keeps playing while hidden, so restart it on hover (and every
+      one from the theme toggle) to show the change from text to pattern. #}
+  <script>
+    (() => {
+      const restart = (img) => { const src = img.src; img.src = ""; img.src = src; };
+      for (const link of document.querySelectorAll(".rd-link")) {
+        const img = link.querySelector(".rd-anim");
+        link.addEventListener("pointerenter", () => restart(img));
+        link.addEventListener("focus", () => restart(img));
+      }
+      const toggle = document.querySelector(".theme-toggle");
+      const all = () => document.querySelectorAll(".rd-anim").forEach(restart);
+      toggle?.addEventListener("pointerenter", all);
+      toggle?.addEventListener("focus", all);
+    })();
+  </script>
 </header>

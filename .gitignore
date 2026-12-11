@@ -9,3 +9,6 @@ data/tpch/corpus.sqlite
 
 # CV PDF: built from cv/cv.typ (make cv)
 files/Alex_Butler_CV.pdf
+
+# Reaction-diffusion frames: scratch output of lib/reaction-diffusion.js
+/rd/

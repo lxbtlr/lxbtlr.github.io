@@ -63,6 +63,33 @@ and views file); moving a viewer means moving its folder and editing that entry.
   Thunderous-Pupil's `web/index.html`). sql.js and Vega come from npm and are served from
   `/assets/vendor/`.
 
+## Reaction-diffusion word art
+
+`lib/reaction-diffusion.js` seeds a Gray-Scott simulation with the letters of some text, lets
+the pattern spread a set distance past them, and writes a looping frame sequence (SVG, PNG,
+a `<symbol>` sprite, `frames.json`, and with `--gif` a preview) to `rd/<text>/` (not tracked):
+
+```sh
+node lib/reaction-diffusion.js --text projects --gif
+node lib/reaction-diffusion.js --text blog --font cv/fonts/AtkinsonHyperlegibleNext-Bold.otf \
+  --preset coral --hold 0.01 --wobble 0.015 --steps-per-frame 80 --gif
+```
+
+`--help` lists the options. Presets: `waves` (default, the most movement), `mitosis`,
+`spots`, `coral`, `maze`, `worms`, `holes`; `--f`/`--k` set the rates directly. `--spread`
+is how far past the letters the pattern may grow; `--hold` is how hard the letters pull
+back toward the seed (too low and the word dissolves, too high and nothing moves; the right
+value depends on the preset). `--wobble` swings the feed rate once per loop, `--size` sets
+the pattern scale against the letters, and `--loop crossfade|pingpong` picks how the end
+joins the start. Each run prints how much of the ink changes per frame. The SVGs use plain
+`#000` like the bouffont art, so the `.nav-art` rules recolor them.
+
+The nav links use it: plain text that fades into the animation on hover, and hovering the
+theme toggle plays every nav effect at once. `make nav-art` re-renders them into
+`assets/rd/` (tracked) with the settings in `_data/rdNav.json` (currently the "halo" look);
+run it after changing those settings or the nav words. Words without files there fall back
+to the bouffont art.
+
 ## Deployment
 
 `.github/workflows/deploy.yml` builds on push to `master` and deploys with GitHub Pages

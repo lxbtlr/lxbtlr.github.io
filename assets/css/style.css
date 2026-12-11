@@ -787,7 +787,7 @@ pre[class*="language-"] > code {
   overflow: visible;
 }
 
-.nav-art [fill="#000"], .theme-toggle [fill="#000"] { fill: currentColor; }
+.nav-art [fill="#000"], .rd-link [fill="#000"], .theme-toggle [fill="#000"] { fill: currentColor; }
 .nav-art [stroke="#000"], .theme-toggle [stroke="#000"] { stroke: currentColor; }
 .nav-art [fill="#fff"], .theme-toggle [fill="#fff"] { fill: var(--paper); }
 .nav-art [stroke="#fff"], .theme-toggle [stroke="#fff"] { stroke: var(--paper); }
@@ -801,6 +801,98 @@ nav a.nav-art[aria-current="page"] {
 @media (max-width: 768px) {
   .nav-art svg {
     height: 1.52rem;
+  }
+}
+
+/* Reaction-diffusion nav art (_data/rdArt.js): plain text that turns into
+   a looping GIF on hover. The link takes the letters' box (--w x --h);
+   the text SVG and the GIF share a frame that reaches --pad past it, so
+   the letters don't move when one swaps for the other. The GIF is black on
+   white: multiply drops the white in light mode, and in dark mode it is
+   inverted and screened instead. */
+.rd-link {
+  position: relative;
+  font-size: 1.4rem;
+  width: var(--w);
+  height: var(--h);
+  margin-inline: calc(var(--pad) + 0.1em);
+}
+
+/* The site name: bold, at about the size of the old text, flush left */
+.home-link.rd-link {
+  font-size: 1.15rem;
+  margin-inline-start: 0;
+}
+
+.rd-link .rd-text svg,
+.rd-link .rd-anim {
+  position: absolute;
+  left: calc(-1 * var(--pad));
+  top: calc(-1 * var(--pad));
+  width: calc(var(--w) + 2 * var(--pad));
+  height: calc(var(--h) + 2 * var(--pad));
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Hovering crossfades text to animation after --rd-delay; leaving fades
+   straight back over the shorter --rd-fade-out. */
+.rd-link {
+  --rd-delay: 250ms;
+  --rd-fade-in: 500ms;
+  --rd-fade-out: 200ms;
+}
+
+.rd-link .rd-anim,
+.rd-link .rd-text {
+  transition: opacity var(--rd-fade-out) ease-out;
+}
+
+.rd-link .rd-anim {
+  opacity: 0;
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme="dark"] .rd-link .rd-anim {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+/* Hovering (or focusing) the theme toggle plays every nav hover effect at
+   once: these and the home link's below. */
+.rd-link:hover .rd-anim,
+.rd-link:focus-visible .rd-anim,
+.site-header:has(.theme-toggle:hover, .theme-toggle:focus-visible) .rd-anim {
+  opacity: 1;
+}
+
+.rd-link:hover .rd-text,
+.rd-link:focus-visible .rd-text,
+.site-header:has(.theme-toggle:hover, .theme-toggle:focus-visible) .rd-text {
+  opacity: 0;
+}
+
+.rd-link:hover :is(.rd-anim, .rd-text),
+.rd-link:focus-visible :is(.rd-anim, .rd-text),
+.site-header:has(.theme-toggle:hover, .theme-toggle:focus-visible) :is(.rd-anim, .rd-text) {
+  transition: opacity var(--rd-fade-in) ease-in-out var(--rd-delay);
+}
+
+@media (max-width: 768px) {
+  .rd-link {
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-link .rd-anim {
+    display: none;
+  }
+
+  .rd-link:hover .rd-text,
+  .rd-link:focus-visible .rd-text,
+  .site-header:has(.theme-toggle:hover, .theme-toggle:focus-visible) .rd-text {
+    opacity: 1;
   }
 }
 
@@ -838,17 +930,20 @@ nav a.nav-art[aria-current="page"] {
 }
 
 .home-link:hover .home-text,
-.home-link:focus-visible .home-text {
+.home-link:focus-visible .home-text,
+.site-header:has(.theme-toggle:hover, .theme-toggle:focus-visible) .home-text {
   visibility: hidden;
 }
 
 .home-link:hover .home-frames,
-.home-link:focus-visible .home-frames {
+.home-link:focus-visible .home-frames,
+.site-header:has(.theme-toggle:hover, .theme-toggle:focus-visible) .home-frames {
   display: block;
 }
 
 .home-link:hover .home-frames svg,
-.home-link:focus-visible .home-frames svg {
+.home-link:focus-visible .home-frames svg,
+.site-header:has(.theme-toggle:hover, .theme-toggle:focus-visible) .home-frames svg {
   animation: home-cycle calc(var(--n) * var(--frame)) step-end infinite;
   animation-delay: calc(var(--i) * var(--frame));
 }
@@ -860,12 +955,14 @@ nav a.home-link:hover {
 /* Reduced motion: show the first frame only */
 @media (prefers-reduced-motion: reduce) {
   .home-link:hover .home-frames svg,
-  .home-link:focus-visible .home-frames svg {
+  .home-link:focus-visible .home-frames svg,
+  .site-header:has(.theme-toggle:hover, .theme-toggle:focus-visible) .home-frames svg {
     animation: none;
   }
 
   .home-link:hover .home-frames svg:first-child,
-  .home-link:focus-visible .home-frames svg:first-child {
+  .home-link:focus-visible .home-frames svg:first-child,
+  .site-header:has(.theme-toggle:hover, .theme-toggle:focus-visible) .home-frames svg:first-child {
     visibility: visible;
   }
 }
