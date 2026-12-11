@@ -31,7 +31,7 @@
       "distributed query processing",
       "performance and TCO analysis"
     ],
-    "hideOnCv": true
+    "unlisted": true
   },
   {
     "name": "Diskos",
