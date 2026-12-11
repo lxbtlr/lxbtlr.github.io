@@ -32,6 +32,18 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("robots.txt");
   eleventyConfig.addPassthroughCopy("favicon.svg");
   eleventyConfig.addPassthroughCopy("files");
+
+  // Under `make serve`, retypeset the CV PDF on every rebuild so edits to
+  // cv/cv.typ or _data/ show up; make skips it when nothing changed.
+  eleventyConfig.addWatchTarget("cv/cv.typ");
+  eleventyConfig.on("eleventy.before", ({ runMode }) => {
+    if (runMode !== "serve" && runMode !== "watch") return;
+    try {
+      require("child_process").execSync("make -s cv", { stdio: "inherit" });
+    } catch {
+      console.warn("[cv] make cv failed; serving the previous PDF");
+    }
+  });
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy({
     "node_modules/@picocss/pico/css/pico.css": "assets/css/pico.css/style.css",
